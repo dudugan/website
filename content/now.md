@@ -7,9 +7,11 @@
 
 **SPAR project: Conservatively evaluating collusion in untrusted monitoring**
 
-One widely-used safety technique in frontier labs is having one untrusted model monitor the outputs of another. We might worry that the two are *colluding*, or in cahoots, and that the monitor will simply let the model it's monitoring do whatever bad things it wants (e.g. write some dangerous code). To combat this, researchers feed the monitor a bunch of fake bad outputs, called *honeypots* - hopefully if the monitor flags these, then it is being a good monitor. But what if the monitor could tell the difference between honeypots and real bad outputs from the model it's in cahoots with? Then it could selectively flag only the former group, and only pretend to be a good monitor. 
+A widely-used safety technique in frontier labs is having one untrusted model monitor the outputs of another. We might worry that the two are *colluding*, or in cahoots, and that the monitor will simply let the model it's monitoring do whatever bad things it wants (e.g. write some dangerous code). To combat this, researchers feed the monitor a bunch of fake bad outputs, called *honeypots* - hopefully if the monitor flags these, then it is being a good monitor. But what if the monitor could tell the difference between honeypots and real bad outputs from the model it's in cahoots with? Then it could selectively flag only the former group, and only pretend to be a good monitor. 
 
-We're trying to create a pipeline to conservatively evaluate these capabilities in frontier models, interfacing with Redwood Research. Hopefully our tests can be incorporated into future safety evaluations which labs should have to pass before releasing new models. 
+We're trying to create a pipeline to conservatively evaluate these capabilities in frontier models, interfacing with [Redwood Research](https://www.redwoodresearch.org/). Hopefully our tests can be incorporated into future safety evaluations which labs should have to pass before releasing new models. 
+
+I'm currently investigating this as a SPAR research fellow, mentored by Morgan Sinclaire, alongside Deeksha Vaidyanathan, Neelasha Sudarshan, Jędrzej Kolbert, and Julia Rezvani. My role has mostly been ideating new experiments, being careful about the interpretations of results, leading the midterm and final reports/writeups/papers, and running some experiments.
 
 ## project 2
 
@@ -21,7 +23,7 @@ Has this made models internally more symbolic/discrete, on the algorithmic level
 
 As a final project for my *Symbols, Vectors, and Probabilities* class, I'm investigating whether RLVR has hardened attention in frontier models. 
 
-An additional benefit to this project is in forecasting: perhaps the most important question for predicting future capability increases is whether prowess at symbolic domains like math and programming will generalize to less symbolic domains. If RLVR is underlyingly making models more symbolic, this would indicate that perhaps RLVR will not work as well on non-symbolic domains. 
+An additional benefit to this project is in forecasting: perhaps the most important question for predicting future capability increases is whether prowess at symbolic domains like math and programming will generalize to less symbolic domains. If RLVR is underlyingly making models more symbolic, this would provide some evidence that RLVR might not work as well on non-symbolic domains. 
 
 ## project 3
 
@@ -35,13 +37,15 @@ This project attempts to prototype a different form of reinforcement learning, m
 
 Hopefully this will allow populations to more easily cross fitness valleys, thereby making hard-attention models more trainable and feasible to implement. Furthermore, model developers could potentially imbue their selector models with arbitrary preferences which persist through RL on different tasks, allowing earlier training to more robustly persist through later training - e.g., allowing alignment training to persist through capabilities training (strengthening an effect which to some degree already happens). 
 
+I plan to investigate this in an independent study with Professor Tom McCoy in Spring 2027, and have started doing preliminary experiments.
+
 ## uncertainties
 
 **Main uncertainty right now: What does "technical person in DC" mean?**
 
 I think getting a pause soon is incredibly important, but I have much more technical experience than political experience. I hear all the time that DC needs more technical people, and this makes a lot of sense to me heuristically. I would love to go to DC and start doing stuff. 
 
-But I'm just not sure what that stuff would actually *be*, or how I get there. I've applied to the Tarbell fellowship for next year (an AI journalism placement program), and I also looked at the GovAI fellowship before deciding not to apply (because I'm really not qualified for that, looking at past fellows, and also didn't feel super excited about it/like I would be any better than others with my technical experience). 
+But I'm just not sure what that stuff would actually *be*, or how I get there. I've applied to the Tarbell fellowship for next year (an AI journalism placement program), and I also looked at the GovAI fellowship before deciding not to apply (because, looking at past fellows, I'm definitely not qualified, and I wasn't super excited about it, and didn't feel as if my technical experience would be that counterfactually impactful there). 
 
 What else is there? What jobs or fellowships should I apply to? Who should I talk to? What does it actually *mean* to be a "technical person in DC"? What should I do this spring so that I can jump right into things in the summer (or earlier)? This all seems super important and I would love to learn more and start doing things. 
 
@@ -51,12 +55,10 @@ I'm going to try and resolve this confusion by messaging a bunch of people and t
 - Writing a substack post every day for a month.
 - Organizing for Yale AI Alignment.
 - Watching *Avatar: Seven Havens* (it's actually pretty good).
-- Researching collusion in untrusted monitoring as a SPAR fellow, mentored by Morgan Sinclaire.
 - Dancing to *Luther* with AR, DW, NS, MG, and KW. 
 - Listening to Zulu jazz from TS. 
 - Learning the Lord of the Rings card game from AL. 
-- Thinking about GRAFT, fitness-seeking, multi-agent RL, hard attention, and (as always) Fisherian runaways.
 
-**Last updated:** 11/25/26. 
+**Last updated:** 12/2/26. 
 
-**Locations I'll be at in the next 3 months:** New Haven, NYC, SF.
+**Locations I'll be at in the next 3 months:** New Haven, NYC, SF, London.
