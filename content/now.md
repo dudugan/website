@@ -5,19 +5,47 @@
 
 ## project 1
 
-- Placeholder: what project 1 is, and where it stands.
+**SPAR project: Conservatively evaluating collusion in untrusted monitoring**
+
+One widely-used safety technique in frontier labs is having one untrusted model monitor the outputs of another. We might worry that the two are *colluding*, or in cahoots, and that the monitor will simply let the model it's monitoring do whatever bad things it wants (e.g. write some dangerous code). To combat this, researchers feed the monitor a bunch of fake bad outputs, called *honeypots* - hopefully if the monitor flags these, then it is being a good monitor. But what if the monitor could tell the difference between honeypots and real bad outputs from the model it's in cahoots with? Then it could selectively flag only the former group, and only pretend to be a good monitor. 
+
+We're trying to create a pipeline to conservatively evaluate these capabilities in frontier models, interfacing with Redwood Research. Hopefully our tests can be incorporated into future safety evaluations which labs should have to pass before releasing new models. 
 
 ## project 2
 
-- Placeholder: what project 2 is, and where it stands.
+**Final project: Does RLVR harden attention?**
+
+Math and code are very symbolic domains, and they are also the domains LLMs are now best at - mostly because we have trained them very hard at this, through reinforcement learning with verifiable rewards (RLVR). 
+
+Has this made models internally more symbolic/discrete, on the algorithmic level? One way to measure internal discreteness is via a transformer's attention: does each node pay attention to a few others, or spread its attention more diffusely and continuously across many? The former is *hard attention*, and means that models are more discrete. Discreteness is good because it makes for more interpretable models, and models which are more predictable out-of-distribution. 
+
+As a final project for my *Symbols, Vectors, and Probabilities* class, I'm investigating whether RLVR has hardened attention in frontier models. 
+
+An additional benefit to this project is in forecasting: perhaps the most important question for predicting future capability increases is whether prowess at symbolic domains like math and programming will generalize to less symbolic domains. If RLVR is underlyingly making models more symbolic, this would indicate that perhaps RLVR will not work as well on non-symbolic domains. 
 
 ## project 3
 
-- Placeholder: what project 3 is, and where it stands.
+**Independent study: Fisherian selector training**
+
+LLMs with harder attention (see previous project) will be more interpretable and therefore safer. However, hardening attention makes it difficult to train LLMs, by creating fitness basins too steep to escape from. 
+
+One strategy biological evolution employs for escaping steep fitness basins is *sexual selection*: mate choice can 'overpower' fitness and lead to larger feasible jumps across the fitness landscape. 
+
+This project attempts to prototype a different form of reinforcement learning, modeled on sexual selection: a selector model is trained along the base model during RL, giving input into which base models should be reinforced (alongside input from fitness on the RL task), and updating after a few generations depending on which selected models' descendants performed best. This allows the selector model to build up - almost in a meta-learning sense - a good feel for which gradient updates will eventually lead to better outcomes, even if the direct updates themselves reduce fitness. 
+
+Hopefully this will allow populations to more easily cross fitness valleys, thereby making hard-attention models more trainable and feasible to implement. Futhermore, model developers could potentially imbdue their selector models with arbitrary preferences which persist through RL on different tasks, allowing earlier training to more robustly persist through later training - e.g., allowing alignment training to persist through capabilities training (strengthening an effect which to some degree already happens). 
 
 ## uncertainties
 
-- Placeholder: something I'm unsure about right now.
+**Main uncertainty right now: What does "technical person in DC" mean?**
+
+I think getting a pause soon is incredibly important, but I have much more technical experience than political experience. I hear all the time that DC needs more technical people, and this makes a lot of sense to me heuristically. I would love to go to DC and start doing stuff. 
+
+But I'm just not sure what that stuff would actually *be*, or how I get there. I've applied to the Tarbell fellowship for next year (an AI journalism placement program), and I also looked at the GovAI fellowship before deciding not to apply (because I'm really not qualified for that, looking at past fellows, and also didn't feel super excited about it/like I would be any better than others with my technical experience). 
+
+What else is there? What jobs or fellowships should I apply to? Who should I talk to? What does it actually *mean* to be a "technical person in DC"? What should I do this spring so that I can jump right into things in the summer (or earlier)? This all seems super important and I would love to learn more and start doing things. 
+
+I'm going to try and resolve this confusion by messaging a bunch of people and talking with them. If you have thoughts, please let me know!
 <!-- /tabs -->
 
 - Writing a substack post every day for a month.
