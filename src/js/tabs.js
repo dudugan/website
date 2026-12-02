@@ -51,6 +51,8 @@ function setUp(group) {
   const openMenu = (open) => {
     menu.hidden = !open;
     more.setAttribute('aria-expanded', String(open));
+    // Open under the button, but never past the row's right edge.
+    if (open) menu.style.left = `${Math.max(0, Math.min(more.offsetLeft, list.clientWidth - menu.offsetWidth))}px`;
   };
   more.addEventListener('click', () => openMenu(menu.hidden));
   document.addEventListener('click', (e) => {

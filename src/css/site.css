@@ -294,14 +294,14 @@ main a[aria-expanded='true'] {
 }
 .tab-more {
   flex: none;
+  align-self: stretch; /* as tall as the tabs beside it */
   display: grid;
   place-items: center;
-  width: 2rem;
-  height: 1.8rem;
-  margin-left: auto;
-  padding: 0;
-  border: 0;
-  background: none;
+  margin-bottom: -1px;
+  padding: 0 0.6rem;
+  border: 1px solid var(--faint);
+  border-radius: 3px 3px 0 0;
+  background: var(--bg);
   color: var(--muted);
   cursor: pointer;
   transition: color 0.2s;
@@ -316,7 +316,7 @@ main a[aria-expanded='true'] {
 .tab-menu {
   position: absolute;
   top: 100%;
-  right: 0;
+  left: 0;
   z-index: 5;
   display: flex;
   flex-direction: column;
