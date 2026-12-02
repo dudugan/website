@@ -1,6 +1,24 @@
+<!-- tabs -->
+## habits
+
 <!-- habits -->
 
-<!-- collapsible -->
+## project 1
+
+- Placeholder: what project 1 is, and where it stands.
+
+## project 2
+
+- Placeholder: what project 2 is, and where it stands.
+
+## project 3
+
+- Placeholder: what project 3 is, and where it stands.
+
+## uncertainties
+
+- Placeholder: something I'm unsure about right now.
+<!-- /tabs -->
 
 - Writing a substack post every day for a month.
 - Organizing for Yale AI Alignment.
@@ -13,4 +31,4 @@
 
 **Last updated:** 11/25/26. 
 
-**Locations I'll be at in the next 3 months:** New Haven, NYC, SF. 
+**Locations I'll be at in the next 3 months:** New Haven, NYC, SF.

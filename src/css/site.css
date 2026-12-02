@@ -252,6 +252,66 @@ main a[aria-expanded='true'] {
   text-decoration-color: currentColor;
 }
 
+/* ---------- tab groups: a row of tabs over one framed panel (tabs.js) ---------- */
+.tabs {
+  margin: 1.8rem 0;
+}
+.tab-list {
+  display: none;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding-left: 0.9rem;
+}
+.js .tab-list {
+  display: flex;
+}
+.tab-list button {
+  position: relative;
+  margin-bottom: -1px; /* the selected tab's open bottom sits on the panel's top edge */
+  padding: 0.15rem 0.7rem 0.1rem;
+  border: 1px solid var(--faint);
+  border-radius: 3px 3px 0 0;
+  background: var(--bg);
+  color: var(--muted);
+  font: italic 0.9rem/1.35 var(--serif);
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.tab-list button:hover {
+  color: var(--fg);
+}
+.tab-list button[aria-selected='true'] {
+  z-index: 1;
+  border-bottom-color: var(--bg);
+  color: var(--fg);
+}
+.tab-panel {
+  padding: 0.9rem 1.1rem 0.1rem;
+  border: 1px solid var(--faint);
+}
+.tab-panel + .tab-panel {
+  margin-top: 0.9rem;
+}
+.js .tab-panel + .tab-panel {
+  margin-top: 0;
+}
+.js .tab-panel:not(.selected) {
+  display: none;
+}
+.js .tab-panel.selected {
+  animation: unfold 0.35s ease;
+}
+.tab-label {
+  color: var(--muted);
+  font-style: italic;
+}
+.js .tab-label {
+  display: none;
+}
+.tab-panel .habits {
+  margin: 0;
+}
+
 /* ---------- musings: the list of posts, and each post's date ---------- */
 .posts {
   list-style: none;
@@ -550,7 +610,8 @@ footer {
     transform: scaleY(0.7);
   }
   .js .fold.open,
-  .js .fold.collapsible.open > :not(:first-child) {
+  .js .fold.collapsible.open > :not(:first-child),
+  .js .tab-panel.selected {
     animation: none;
   }
   main strong {

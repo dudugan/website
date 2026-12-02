@@ -108,6 +108,29 @@ function renderWithFolds(marked, md) {
   return html.join('');
 }
 
+// A block between `<!-- tabs -->` and `<!-- /tabs -->` lines becomes a row of tabs over one
+// framed panel: each `## label` inside names a tab, and what follows it (up to the next) is
+// that tab's panel. The first tab starts selected; src/js/tabs.js switches them. Without JS
+// every panel shows, each under its label.
+function tabGroup(marked, md, n, where) {
+  const sections = md.split(/^## +(.+)$/m).slice(1);
+  if (!sections.length) throw new Error(`${where}: a <!-- tabs --> block needs at least one "## label" line`);
+  const tabs = [];
+  const panels = [];
+  for (let i = 0; i < sections.length; i += 2) {
+    const label = sections[i].trim();
+    const id = `tabs-${n}-${headingId(label)}`;
+    const selected = i === 0;
+    tabs.push(
+      `<button type="button" role="tab" id="${id}-tab" aria-controls="${id}" aria-selected="${selected}"${selected ? '' : ' tabindex="-1"'}>${marked.parseInline(label)}</button>`,
+    );
+    panels.push(
+      `<div class="tab-panel${selected ? ' selected' : ''}" role="tabpanel" id="${id}" aria-labelledby="${id}-tab">\n<p class="tab-label">${marked.parseInline(label)}</p>\n${marked.parse(sections[i + 1])}</div>`,
+    );
+  }
+  return `<div class="tabs">\n<div class="tab-list" role="tablist">${tabs.join('')}</div>\n${panels.join('\n')}\n</div>\n`;
+}
+
 function markdownRenderer(base, linkImages) {
   const marked = new Marked({ gfm: true });
   const local = (href) => (href.startsWith('/') && !href.startsWith('//') ? base + href : href);
@@ -213,7 +236,13 @@ export async function build({ base = process.env.BASE_PATH ?? '', quiet = false 
   const habits = habitsText && parseHabits(habitsText);
   const remote = { repo: config.repo, branch: 'main', file: 'content/habits.json' };
   const parse = (md, where) => {
-    const html = renderWithFolds(marked, md);
+    const groups = [];
+    md = md.replace(/^<!-- tabs -->\n([\s\S]*?)^<!-- \/tabs -->$/gm, (_, inner) => {
+      groups.push(tabGroup(marked, inner, groups.length, where));
+      return `<!-- tabs:${groups.length - 1} -->`;
+    });
+    let html = renderWithFolds(marked, md);
+    html = html.replace(/<!-- tabs:(\d+) -->/g, (_, i) => groups[i]);
     if (!html.includes('<!-- habits -->')) return html;
     if (!habits) throw new Error(`${where} asks for <!-- habits --> but content/habits.json is missing`);
     return html.replace('<!-- habits -->', trackerFigure(habits, localToday(), remote));
