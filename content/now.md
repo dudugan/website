@@ -33,7 +33,7 @@ One strategy biological evolution employs for escaping steep fitness basins is *
 
 This project attempts to prototype a different form of reinforcement learning, modeled on sexual selection: a selector model is trained along the base model during RL, giving input into which base models should be reinforced (alongside input from fitness on the RL task), and updating after a few generations depending on which selected models' descendants performed best. This allows the selector model to build up - almost in a meta-learning sense - a good feel for which gradient updates will eventually lead to better outcomes, even if the direct updates themselves reduce fitness. 
 
-Hopefully this will allow populations to more easily cross fitness valleys, thereby making hard-attention models more trainable and feasible to implement. Futhermore, model developers could potentially imbdue their selector models with arbitrary preferences which persist through RL on different tasks, allowing earlier training to more robustly persist through later training - e.g., allowing alignment training to persist through capabilities training (strengthening an effect which to some degree already happens). 
+Hopefully this will allow populations to more easily cross fitness valleys, thereby making hard-attention models more trainable and feasible to implement. Furthermore, model developers could potentially imbue their selector models with arbitrary preferences which persist through RL on different tasks, allowing earlier training to more robustly persist through later training - e.g., allowing alignment training to persist through capabilities training (strengthening an effect which to some degree already happens). 
 
 ## uncertainties
 
