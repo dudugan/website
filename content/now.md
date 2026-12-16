@@ -41,24 +41,32 @@ I plan to investigate this in an independent study with Professor Tom McCoy in S
 
 ## uncertainties
 
-**Main uncertainty right now: What does "technical person in DC" mean?**
+**Main uncertainty right now: what kind of "technical person in DC" should I be?**
 
-I think getting a pause soon is incredibly important, but I have much more technical experience than political experience. I hear all the time that DC needs more technical people, and this makes a lot of sense to me heuristically. I would love to go to DC and start doing stuff. 
+I think getting a pause soon is incredibly important, but I have much more technical experience than political experience. I think it's heuristically great to be in (or at least adjacent to) DC, and at the recent AI Horizons Forum I talked with a lot of DC people. 
 
-But I'm just not sure what that stuff would actually *be*, or how I get there. I've applied to the Tarbell fellowship for next year (an AI journalism placement program), and I also looked at the GovAI fellowship before deciding not to apply (because, looking at past fellows, I'm definitely not qualified, and I wasn't super excited about it, and didn't feel as if my technical experience would be that counterfactually impactful there). 
+But although I now have a much better handle on the layout of the space, I'm still not totally sure which roles I could have the most impact in, between advocacy organizations, policy research organizations, and Congressional staffing positions. I'm leaning towards the first category, but would still appreciate advice on the relative merits of each. 
 
-What else is there? What jobs or fellowships should I apply to? Who should I talk to? What does it actually *mean* to be a "technical person in DC"? What should I do this spring so that I can jump right into things in the summer (or earlier)? This all seems super important and I would love to learn more and start doing things. 
+My current plan for winter break and next semester is the following:
+- finish up a few technical projects I think could have impact
+- learn as much as I can about AI policy and law: read the bills, learn about getting bills written and passed generally, learn about current Congressional offices, executive agencies, and political actors/agendas
+- write up the questions and takeaways from the above on my substack and sometimes on LessWrong; generally try to have a wider audience than I currently aim for
+- explore a few threat modeling areas in great depth: specifically I'm currently interested in specific performance metrics which should trigger off-switches and different types of bans, plus superhuman persuasion's potential influence on democracy
+- apply to some roles: currently I am definitely applying to CivAI (hoping they open a DC office or let me work from there from at least the fall onwards). Probably will also apply to MATS in DC, a late GovAI fellowship, and possibly some other organizations like ACS, Encode, RAND, IAPS, IFP, etc.
+- generally spend a good amount of time in DC going to events and meeting people
+- continue pilling soon-to-be staffers and journalists at Yale
 
-I'm going to try and resolve this confusion by messaging a bunch of people and talking with them. If you have thoughts, please let me know!
+If you have thoughts about other roles or what I should be doing this spring I'd love to hear them!
 <!-- /tabs -->
 
+- Attending the AI Horizons Forum.
 - Writing a substack post every day for a month.
-- Organizing for Yale AI Alignment.
+- Running workshops for pre-staffers and pre-journalists with Yale AI Alignment.
 - Watching *Avatar: Seven Havens* (it's actually pretty good).
 - Dancing to *Luther* with AR, DW, NS, MG, and KW. 
 - Listening to Zulu jazz from TS. 
 - Learning the Lord of the Rings card game from AL. 
 
-**Last updated:** 12/2/26. 
+**Last updated:** 12/12/26. 
 
-**Locations I'll be at in the next 3 months:** New Haven, NYC, SF, London.
+**Locations I'll be at in the next 3 months:** New Haven, NYC, the Bay, Oxford.
