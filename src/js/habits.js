@@ -17,6 +17,7 @@ export const PALETTES = {
   green: { done: '#498d53', gap: '#283e2c' },
   gold: { done: '#9c7e3b', gap: '#433923' },
   blue: { done: '#426395', gap: '#263040' },
+  pink: { done: '#a54f92', gap: '#42283b' },
 };
 
 const SICK = '#9a4f4f'; // a sick day: pastel red, as strong as the habits' own colours
@@ -43,20 +44,24 @@ const checkDates = (dates, where) => {
   return dates;
 };
 
+function parseHabit(h, where) {
+  where = `${where}${h?.name ? ` (${h.name})` : ''}`;
+  if (typeof h.name !== 'string' || !h.name) throw new Error(`${where}: needs a "name"`);
+  if (!PALETTES[h.color]) throw new Error(`${where}: "color" must be one of ${Object.keys(PALETTES).join(', ')}`);
+  const maxGap = h['max-gap'] ?? 1;
+  if (!Number.isInteger(maxGap) || maxGap < 0) throw new Error(`${where}: "max-gap" must be a whole number`);
+  const done = checkDates([...new Set(h.done ?? [])].sort(), where);
+  return { name: h.name, color: h.color, maxGap, done };
+}
+
+// "retired" holds habits that are no longer shown, kept with their history.
 export function parseHabits(text) {
   const raw = JSON.parse(text);
   if (!Array.isArray(raw?.habits)) throw new Error('habits.json needs a "habits" list');
   return {
     sick: checkDates([...new Set(raw.sick ?? [])].sort(), 'habits.json, "sick"'),
-    habits: raw.habits.map((h, i) => {
-      const where = `habits.json, habit ${i + 1}${h?.name ? ` (${h.name})` : ''}`;
-      if (typeof h.name !== 'string' || !h.name) throw new Error(`${where}: needs a "name"`);
-      if (!PALETTES[h.color]) throw new Error(`${where}: "color" must be one of ${Object.keys(PALETTES).join(', ')}`);
-      const maxGap = h['max-gap'] ?? 1;
-      if (!Number.isInteger(maxGap) || maxGap < 0) throw new Error(`${where}: "max-gap" must be a whole number`);
-      const done = checkDates([...new Set(h.done ?? [])].sort(), where);
-      return { name: h.name, color: h.color, maxGap, done };
-    }),
+    habits: raw.habits.map((h, i) => parseHabit(h, `habits.json, habit ${i + 1}`)),
+    retired: (raw.retired ?? []).map((h, i) => parseHabit(h, `habits.json, retired habit ${i + 1}`)),
   };
 }
 
@@ -68,19 +73,20 @@ const dateList = (dates, indent) => {
   return lines.length ? `[\n${lines.join(',\n')}\n${indent}]` : '[]';
 };
 
-export function formatHabits({ sick = [], habits }) {
-  const blocks = habits.map((h) => {
-    const done = dateList(h.done, '      ');
-    return [
-      '    {',
-      `      "name": ${JSON.stringify(h.name)},`,
-      `      "color": ${JSON.stringify(h.color)},`,
-      `      "max-gap": ${h.maxGap},`,
-      `      "done": ${done}`,
-      '    }',
-    ].join('\n');
-  });
-  return `{\n  "sick": ${dateList(sick, '  ')},\n  "habits": [\n${blocks.join(',\n')}\n  ]\n}\n`;
+export function formatHabits({ sick = [], habits, retired = [] }) {
+  const blocks = (list) =>
+    list.map((h) =>
+      [
+        '    {',
+        `      "name": ${JSON.stringify(h.name)},`,
+        `      "color": ${JSON.stringify(h.color)},`,
+        `      "max-gap": ${h.maxGap},`,
+        `      "done": ${dateList(h.done, '      ')}`,
+        '    }',
+      ].join('\n'),
+    );
+  const rest = retired.length ? `,\n  "retired": [\n${blocks(retired).join(',\n')}\n  ]` : '';
+  return `{\n  "sick": ${dateList(sick, '  ')},\n  "habits": [\n${blocks(habits).join(',\n')}\n  ]${rest}\n}\n`;
 }
 
 // Sick days don't count as missed: a streak holds through them.

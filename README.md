@@ -33,11 +33,11 @@ npm run images   # fetch pictures for new links on /influences (macOS; keeps exi
 
 `content/habits.json` has a `"sick"` list of dates. In edit mode, long-pressing any square adds or removes that day. Its unfilled squares turn pastel red, and streaks hold through it. Each habit in `content/habits.json` has:
 - a `name`
-- a `color`: one of `teal`, `purple`, `ember`, `green`, `gold`, or `blue`
+- a `color`: one of `teal`, `purple`, `ember`, `green`, `gold`, `blue`, or `pink`
 - a `max-gap`: how many days in a row you can miss before the streak breaks
 - `done`: the dates you did it, as `YYYY-MM-DD`
 
-Add or reorder habits by editing the file. Days can be edited there too, or by clicking squares on the site:
+Add or reorder habits by editing the file. To stop showing a habit but keep its history, move its block from `"habits"` into the `"retired"` list at the end of the file (and back again to bring it back). Days can be edited there too, or by clicking squares on the site:
 
 1. **Make a token.** On GitHub, go to Settings → Developer settings → Fine-grained tokens → Generate new token.
    - Repository access: only `dudugan/website`.
